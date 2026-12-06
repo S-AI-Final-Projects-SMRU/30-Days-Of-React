@@ -139,6 +139,19 @@ ReactDOM.render(<App />, rootElement
 
 1. Develop the following [application](https://www.30daysofreact.com/day-27/hexadecimal-colors). The application generates 27 hexadecimal colors by default. If the generate button get clicked it will generate another new 27 hexadecimal colors.
 
+## Added Activity: Ref Focus Management Lab (R19-T002)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t002/](./applied-labs/r19-t002/README.md) ([example.jsx](./applied-labs/r19-t002/example.jsx), [check.mjs](./applied-labs/r19-t002/check.mjs))
+- **Inputs:** Opening the panel via `Open Panel`, typing into the uncontrolled ref-backed input (`""`, `"   "`, or `"  Remember useRef  "`), clicking `Save` or `Close` (or pressing `Escape`).
+- **Expected result:** Opening moves focus to the labelled input; typing does not trigger React re-renders; closing or saving a valid note restores focus to `Open Panel`.
+- **Exact boundary conditions:**
+  1. *Initial mount vs. close transition:* Using `wasOpenRef`, focus is restored to the trigger button only when transitioning from open to closed—never on initial mount.
+  2. *Empty / whitespace-only input:* Submitting `""` or `"   "` (`raw.trim().length === 0`) is rejected with an inline validation alert, keeps the panel open, does not save, and keeps/restores focus on the input.
+  3. *Null ref guard:* `?.focus()` guards against `null` refs before mount or after unmount.
+- **Verification:** Run `node 27_Ref/applied-labs/r19-t002/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 25](../25_Custom_Hooks/25_custom_hooks.md) | [Day 27>>]()
