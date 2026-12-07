@@ -1,15 +1,43 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PORT = 4173
 const BASE_URL = `http://127.0.0.1:${PORT}`
 
+async function loadPlaywright() {
+  try {
+    return await import('playwright')
+  } catch (err) {
+    console.error(
+      [
+        'FAIL: Missing dependency "playwright".',
+        `Install lab dependencies and Chromium before running this check:`,
+        `  cd ${__dirname}`,
+        `  npm install`,
+        `  npx playwright install chromium`,
+        `Original error: ${err.message}`,
+      ].join('\n')
+    )
+    process.exit(1)
+  }
+}
+
 function startServer() {
   const viteBin = path.join(__dirname, 'node_modules', '.bin', 'vite')
+  if (!fs.existsSync(viteBin)) {
+    console.error(
+      [
+        'FAIL: Missing local Vite binary (dependencies not installed).',
+        `Run "npm install" inside ${__dirname} before running this check.`,
+      ].join('\n')
+    )
+    process.exit(1)
+  }
+
   const server = spawn(viteBin, ['--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
     cwd: __dirname,
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -53,12 +81,32 @@ function startServer() {
   })
 }
 
+async function launchBrowser(chromium) {
+  try {
+    return await chromium.launch()
+  } catch (err) {
+    const msg = err?.message ?? String(err)
+    if (msg.includes('Executable doesn\'t exist') || msg.includes('browserType.launch')) {
+      console.error(
+        [
+          'FAIL: Playwright Chromium browser is missing or could not be launched.',
+          `Run "npx playwright install chromium" inside ${__dirname}, then re-run this check.`,
+          `Original error: ${msg}`,
+        ].join('\n')
+      )
+      process.exit(1)
+    }
+    throw err
+  }
+}
+
 async function run() {
+  const { chromium } = await loadPlaywright()
   const server = await startServer()
   let browser
 
   try {
-    browser = await chromium.launch()
+    browser = await launchBrowser(chromium)
     const page = await browser.newPage()
 
     const errors = []
