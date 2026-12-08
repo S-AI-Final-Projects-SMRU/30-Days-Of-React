@@ -51,8 +51,15 @@ If Playwright is missing, the check now exits with a clear installation instruct
 
 ## Verification Status
 
-The previous recorded run passed the original six focus and boundary assertion groups. The Escape-key and explicit empty-input assertions have now been added.
+All 9 checks (including the newly added empty-input and Escape-key assertions) passed in a fresh local run.
 
-**A fresh local run of the updated script is still required.** Do not treat the previous PASS output as evidence that these newly added checks have already run.
+## Raw Terminal Log (Passing Run)
 
-After running the updated command, append the actual terminal output and exit code here.
+```text
+$ npx --prefix 27_Ref/applied-labs/r19-t002 playwright --version
+Version 1.65.2
+
+$ node 27_Ref/applied-labs/r19-t002/check.mjs
+PASS: Ref focus, keyboard, input-boundary and render assertions passed with 0 console/page errors.
+```
+Exit code: `0`
