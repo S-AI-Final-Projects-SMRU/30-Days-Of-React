@@ -1,31 +1,58 @@
 # R19-T002 Verification Evidence
 
-## Tool Versions
+## Runtime and Resolved Dependency Versions
+
+Runtime versions recorded on the contributor's Mac:
 - Node.js: `v26.14.0`
 - npm: `11.21.3`
-- React / ReactDOM: `^18.3.1`
-- Vite: `^6.0.7` (`@vitejs/plugin-react`: `^4.3.4`)
-- Playwright: `^1.49.1` (Chromium headless shell)
 
-## Check Command
+Exact package versions resolved in the committed `package-lock.json`:
+- React: `18.3.1`
+- React DOM: `18.3.1`
+- Vite: `6.4.6`
+- @vitejs/plugin-react: `4.7.0`
+- Playwright: `1.65.2`
+
+These are lockfile-resolved package versions, not the semver ranges in `package.json`. To independently verify the installed versions after setup, run `npm ls --depth=0` and `npx playwright --version` from `27_Ref/applied-labs/r19-t002`.
+
+Chromium is installed using the Playwright version pinned by the lockfile:
+`npx playwright install chromium`.
+
+## Setup and Check Commands
+
+Run from `27_Ref/applied-labs/r19-t002`:
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+Run the automated check from the repository root:
+
 ```bash
 node 27_Ref/applied-labs/r19-t002/check.mjs
 ```
 
-## Inputs & Expected vs. Actual Results
+If Playwright is missing, the check now exits with a clear installation instruction instead of an unresolved-module stack trace.
 
-| Step | Input / Action | Expected Result | Actual Result |
-| :--- | :--- | :--- | :--- |
-| 1 | Initial page load | Panel closed; focus not stolen by `open-panel` | Panel closed; `activeElement` != `open-panel` |
-| 2 | Click `Open Panel` | Panel opens; focus moves to `note-input` | Panel open; `activeElement` = `note-input` |
-| 3 | Type `"   "` into `note-input` | Render count stays unchanged (no re-renders) | Render count unchanged |
-| 4 | Click `Save` with whitespace-only input | Rejected (`Please enter a non-empty note.`), panel stays open, not saved, focus stays on `note-input` | Validation alert shown, panel open, saved = `(none)`, `activeElement` = `note-input` |
-| 5 | Click `Close` | Panel closes; focus restored to `open-panel` | Panel closed; `activeElement` = `open-panel` |
-| 6 | Reopen, type `"  Remember useRef  "`, click `Save` | No re-render while typing; saves trimmed `"Remember useRef"`, closes panel, restores focus to `open-panel` | Render count unchanged while typing; saved = `Remember useRef`, panel closed, `activeElement` = `open-panel` |
-| 7 | Console & page error listeners | 0 `console.error` / `pageerror` events | 0 errors |
+## Inputs and Expected Results
 
-## Command Output
-```text
-PASS: All 6 ref focus & boundary assertions passed with 0 console/page errors.
-```
-Exit code: `0`
+| Step | Input / Action | Expected result |
+| :--- | :--- | :--- |
+| 1 | Initial page load | Panel is closed; focus is not stolen by the trigger |
+| 2 | Click Open Panel | Panel opens and focus moves to the labelled input |
+| 3 | Submit an empty input | Validation appears; panel remains open; nothing is saved; input retains focus |
+| 4 | Type whitespace-only input | Typing does not trigger a React re-render |
+| 5 | Submit whitespace-only input | Validation appears; panel remains open; nothing is saved; input retains focus |
+| 6 | Click Close | Panel closes and focus returns to the trigger |
+| 7 | Reopen and press Escape | Panel closes and focus returns to the trigger |
+| 8 | Submit `  Remember useRef  ` | Saved value is trimmed to `Remember useRef`; panel closes; focus returns to trigger |
+| 9 | Console and page errors | No `console.error` or `pageerror` events |
+
+## Verification Status
+
+The previous recorded run passed the original six focus and boundary assertion groups. The Escape-key and explicit empty-input assertions have now been added.
+
+**A fresh local run of the updated script is still required.** Do not treat the previous PASS output as evidence that these newly added checks have already run.
+
+After running the updated command, append the actual terminal output and exit code here.
