@@ -1731,6 +1731,14 @@ Now, you know about React router. Build your portfolio with React and implement 
 
 coming
 
+## Added Activity: Route Behavior Reference Comparison Lab (R19-T003)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t003/](./applied-labs/r19-t003/README.md) ([example.jsx](./applied-labs/r19-t003/example.jsx), [check.mjs](./applied-labs/r19-t003/check.mjs))
+- **Inputs:** Accessible `<Link>` clicks and direct route navigation to `/`, `/topics/hooks`, `/topics/router`, `/topics/context`, `/topics/unknown-id`, and `/no-such-route`, plus browser Back navigation.
+- **Expected result:** Known IDs render their matching detail view (`React Hooks`, `React Router`, `React Context`), unknown IDs and unmatched paths render `Not found`, browser Back restores the prior route, and all transitions match the independent reference table in `README.md`. Verify with `node 17_React_Router/applied-labs/r19-t003/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 16](../16_Higher_Order_Component/16_higher_order_component.md) | [Day 18 >>](../18_projects/18_projects.md)
