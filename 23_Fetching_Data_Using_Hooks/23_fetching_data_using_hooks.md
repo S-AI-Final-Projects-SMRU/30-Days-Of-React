@@ -94,6 +94,15 @@ ReactDOM.render(<App />, rootElement)
 
 # Exercises
 
+## Added Activity: Fetch-Hook Cancellation & State Invariant Lab (R19-T004)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t004/](./applied-labs/r19-t004/README.md) ([example.jsx](./applied-labs/r19-t004/example.jsx), [check.mjs](./applied-labs/r19-t004/check.mjs))
+- **Invariant:** Displayed `data` or `error` only ever reflects the currently selected `resourceKey`; changing `resourceKey` immediately resets `loading = true`, `data = null`, and `error = null`, and any late response from a cancelled/aborted request is ignored.
+- **Inputs:** Switching between `Key A`, `Key B`, and `Key C` and resolving/rejecting pending requests out of order (including resolving a cancelled `Key A` request after `Key B` has already completed).
+- **Expected result:** Late responses for `Key A` do not overwrite `Key B`, rejecting `Key C` sets the error state, and switching to a new key resets both `loading` and `error` immediately. Verify with `node 23_Fetching_Data_Using_Hooks/applied-labs/r19-t004/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 22](../22_Form_Using_Hooks/22_form_using_hooks.md) | [Day 24>>](../24_projects/24_projects.md)
