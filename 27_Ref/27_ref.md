@@ -139,6 +139,14 @@ ReactDOM.render(<App />, rootElement
 
 1. Develop the following [application](https://www.30daysofreact.com/day-27/hexadecimal-colors). The application generates 27 hexadecimal colors by default. If the generate button get clicked it will generate another new 27 hexadecimal colors.
 
+## Added Activity: Ref Focus Deterministic Fixture Lab (R19-T005)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t005/](./applied-labs/r19-t005/README.md) ([example.jsx](./applied-labs/r19-t005/example.jsx), [check.mjs](./applied-labs/r19-t005/check.mjs))
+- **Inputs:** Opening the panel via `Open Panel`, typing `"  Deterministic Note  "` into the ref-backed input, pressing `Escape` to cancel, reopening and clicking `Save` with injected `FIXED_CLOCK` (`2026-12-01T10:00:00Z`) and `createMemoryStorage()` fixtures across two isolated browser runs.
+- **Expected result:** Opening focuses the input, typing triggers zero re-renders, `Escape`/save restores focus to `Open Panel`, and both isolated runs produce identical deterministic output (`Deterministic Note`, `2026-12-01T10:00:00Z`). Verify with `node 27_Ref/applied-labs/r19-t005/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 25](../25_Custom_Hooks/25_custom_hooks.md) | [Day 27>>]()
