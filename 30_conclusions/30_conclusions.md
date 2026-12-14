@@ -29,6 +29,14 @@ Now it is time to express your thoughts about the Author and 30DaysOfReact. You 
 
 # Exercises
 
+## Added Activity: Capstone Task Board Failure-and-Recovery Lab (R19-T008)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t008/](./applied-labs/r19-t008/README.md) ([example.jsx](./applied-labs/r19-t008/example.jsx), [check.mjs](./applied-labs/r19-t008/check.mjs))
+- **Inputs:** Submitting blank input (`"   "`), then recovering by adding `"Write unit tests"` and `"Review PR"`, completing `"Write unit tests"`, and filtering by `Completed` and `Active`.
+- **Expected result:** Starts in empty state; blank task shows `Task title cannot be blank.`; next valid task clears the error and adds the item without restarting; filtering `Completed` shows only `Write unit tests`. Verify with `node 30_conclusions/applied-labs/r19-t008/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 29](../29_explore/29_explore.md)
