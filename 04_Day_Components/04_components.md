@@ -515,6 +515,14 @@ ReactDOM.render(<HexaColor />, rootElement)
 
    ![User Card](../images/user_card_design_jsx.png)
 
+## Added Activity: Reusable `StatusBadge` Input-Scale Lab (R19-T009)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t009/](./applied-labs/r19-t009/README.md) ([example.jsx](./applied-labs/r19-t009/example.jsx), [check.mjs](./applied-labs/r19-t009/check.mjs))
+- **Inputs:** Three bounded batch sizes (`4`, `8`, `16`) of statuses cycling through `pending`, `success`, `error`, and `archived` (unknown).
+- **Expected result:** `StatusBadge` renders visible text `Pending`, `Success`, `Error`, and fallback `Unknown` accurately at sizes `4`, `8`, and `16`, reporting badge and render counts. Verify with `node 04_Day_Components/applied-labs/r19-t009/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 3](../30-Days-Of-React/03_Day_Setting_Up/03_setting_up.md) | [Day 5 >>](../05_Day_Props/05_props.md)
