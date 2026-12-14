@@ -172,6 +172,14 @@ Most of the time we use controlled input instead of uncontrolled input. In case 
 9. When do you use controlled input?
 10. Do you use a controlled or uncontrolled input to validate form input fields?
 
+## Added Activity: Lifecycle Request Cleanup Regression Lab (R19-T010)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t010/](./applied-labs/r19-t010/README.md) ([example.jsx](./applied-labs/r19-t010/example.jsx), [check.mjs](./applied-labs/r19-t010/check.mjs))
+- **Inputs:** Changing the uncontrolled query input from `A` to `B`, resolving `B` before `A`, then starting `C`, unmounting the panel, and resolving `C`.
+- **Expected result:** Slow response for `A` does not overwrite `B` (`Result for B (Bravo)`), and resolving `C` after unmount causes zero state updates. Verify with `node 13_Day_Controlled_Versus_Uncontrolled_Input/applied-labs/r19-t010/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 12](../12_Day_Forms/12_forms.md) | [Day 14 >>]()
