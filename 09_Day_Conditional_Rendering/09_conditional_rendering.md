@@ -777,6 +777,14 @@ Now it is time to express your thoughts about the Author and 30DaysOfReact. You 
 
 1. Fetching data takes some amount of time. A user has to wait until the data get loaded. Implement a loading functionality of a data is not fetched yet. You can simulate the delay using setTimeout.
 
+## Added Activity: Conditional Display Refactored Lab (R19-T006)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t006/](./applied-labs/r19-t006/README.md) ([example.jsx](./applied-labs/r19-t006/example.jsx), [check.mjs](./applied-labs/r19-t006/check.mjs))
+- **Inputs:** Selecting explicit states (`loading`, `empty`, `success`, `error`) via buttons, passed to the extracted `StatusView` component.
+- **Expected result:** Each state renders **exactly one** corresponding view (`Loading items...`, `No items available.`, the 3-item result list, or `Failed to load local items.`), and switching back to `loading` restores `loading-view` exclusively. Verify with `node 09_Day_Conditional_Rendering/applied-labs/r19-t006/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 8](../08_Day_States/08_states.md) | [Day 10 >>](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md)
