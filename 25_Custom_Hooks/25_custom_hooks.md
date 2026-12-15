@@ -223,6 +223,14 @@ Note: Continue building the countries application
 1 Build the following application using [countries API](https://restcountries.eu/rest/v2/all).
 [DEMO](https://www.30daysofreact.com/day-23/countries-data)
 
+## Added Activity: `useToggle` Custom Hook Applied Lab (R19-T001)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t001/](./applied-labs/r19-t001/README.md) ([example.jsx](./applied-labs/r19-t001/example.jsx), [check.mjs](./applied-labs/r19-t001/check.mjs))
+- **Inputs:** Two independent `Panel` components using `useToggle(false)` (Panel A) and `useToggle(true)` (Panel B), controlled via `Toggle`, `Set True`, `Set False`, and `Reset` buttons.
+- **Expected result:** Panel A starts `OFF` and Panel B starts `ON`. Toggling or setting Panel A leaves Panel B unchanged, `Set True`/`Set False` explicitly update the target panel, and `Reset` restores each panel to its initial value (`OFF` for A, `ON` for B). Verify with `node 25_Custom_Hooks/applied-labs/r19-t001/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 24](../24_projects/24_projects.md) | [Day 26>>](../26_Context/26_context.md)

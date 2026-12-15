@@ -1599,6 +1599,17 @@ Now, you have a very good understanding of how to create JSX elements and also h
 
 1. Practice how to make JSX element and injecting dynamic data(string, number, boolean, array, object)
 
+## Added Activity: JavaScript Data Derivation Lab (R19-T007)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t007/](./applied-labs/r19-t007/README.md) ([example.jsx](./applied-labs/r19-t007/example.jsx), [check.mjs](./applied-labs/r19-t007/check.mjs))
+- **Worked flow (Input → Intermediate → Output):**
+  1. *Input:* `[{ amount: 10, paid: true }, { amount: 20, paid: false }, { amount: 5, paid: true }]`
+  2. *Intermediate:* `records.filter(r => r.paid === true)` produces `[{ amount: 10, paid: true }, { amount: 5, paid: true }]` without mutating the input array.
+  3. *Output:* `paidRecords.reduce((sum, r) => sum + r.amount, 0)` displays `15`, while all `3` original input records remain intact.
+- **Verification:** Run `node 02_Day_Introduction_to_React/applied-labs/r19-t007/check.mjs`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 1](../01_Day_JavaScript_Refresher/01_javascript_refresher.md) | [Day 3 >>](../03_Day_Setting_Up/03_setting_up.md)
