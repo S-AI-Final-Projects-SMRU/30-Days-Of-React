@@ -151,6 +151,13 @@ ReactDOM.render(<App />, rootElement
   2. *Empty / whitespace-only input:* Submitting `""` or `"   "` (`raw.trim().length === 0`) is rejected with an inline validation alert, keeps the panel open, does not save, and keeps/restores focus on the input.
   3. *Null ref guard:* `?.focus()` guards against `null` refs before mount or after unmount.
 - **Verification:** Run `node 27_Ref/applied-labs/r19-t002/check.mjs`.
+## Added Activity: Ref Focus Deterministic Fixture Lab (R19-T005)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise).
+
+- **Lab files:** [applied-labs/r19-t005/](./applied-labs/r19-t005/README.md) ([example.jsx](./applied-labs/r19-t005/example.jsx), [check.mjs](./applied-labs/r19-t005/check.mjs))
+- **Inputs:** Opening the panel via `Open Panel`, typing `"  Deterministic Note  "` into the ref-backed input, pressing `Escape` to cancel, reopening and clicking `Save` with injected `FIXED_CLOCK` (`2026-12-01T10:00:00Z`) and `createMemoryStorage()` fixtures across two isolated browser runs.
+- **Expected result:** Opening focuses the input, typing triggers zero re-renders, `Escape`/save restores focus to `Open Panel`, and both isolated runs produce identical deterministic output (`Deterministic Note`, `2026-12-01T10:00:00Z`). Verify with `node 27_Ref/applied-labs/r19-t005/check.mjs`.
 
 🎉 CONGRATULATIONS ! 🎉
 
